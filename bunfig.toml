@@ -1,0 +1,3 @@
+# Resolve from the public registry so the lockfile works for everyone, including CI.
+[install]
+registry = "https://registry.npmjs.org/"
