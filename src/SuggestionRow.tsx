@@ -22,12 +22,15 @@ export function SuggestionRow({ suggestion, colors, onSearch, onFill, onForget }
   const press = usePress(() => onSearch(text))
   const secondary = usePress(() => (isHistory ? onForget(text) : onFill(text)))
 
+  // The search area and the button are siblings: a tap on a nested button would also reach the row behind it.
   return (
-    <View layout={{ flexDirection: 'row', alignItems: 'center', height: 52, paddingLeft: 18 }} gestureRecognizers={press}>
-      <Image image={isHistory ? historyIcon : searchIcon} resizeMode="contain" layout={{ width: 20, height: 20 }} style={{ tintColor: colors.onSurfaceVariant }} />
-      <Text numberOfLines={1} fontSize={17} color={colors.onSurface} layout={{ flex: 1, marginLeft: 18 }}>
-        {text}
-      </Text>
+    <View layout={{ flexDirection: 'row', alignItems: 'center', height: 52 }}>
+      <View layout={{ flex: 1, flexDirection: 'row', alignItems: 'center', height: 52, paddingLeft: 18 }} gestureRecognizers={press}>
+        <Image image={isHistory ? historyIcon : searchIcon} resizeMode="contain" layout={{ width: 20, height: 20 }} style={{ tintColor: colors.onSurfaceVariant }} />
+        <Text numberOfLines={1} fontSize={17} color={colors.onSurface} layout={{ flex: 1, marginLeft: 18 }}>
+          {text}
+        </Text>
+      </View>
       <View layout={{ width: 52, height: 52, justifyContent: 'center', alignItems: 'center' }} gestureRecognizers={secondary}>
         <Image image={isHistory ? closeIcon : fillIcon} resizeMode="contain" layout={{ width: 20, height: 20 }} style={{ tintColor: colors.onSurfaceVariant }} />
       </View>
