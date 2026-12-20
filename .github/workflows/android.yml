@@ -37,6 +37,13 @@ jobs:
       - name: Install CMake 3.22.1
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "cmake;3.22.1" > /dev/null
 
+      # The native runtime is most of the build. ccache keeps its objects between runs, keyed on the lockfile,
+      # so only a NitroUI upgrade recompiles it from scratch.
+      - uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: ${{ hashFiles('bun.lock') }}
+          max-size: 2G
+
       - run: bun install --frozen-lockfile
         timeout-minutes: 5
 
@@ -62,9 +69,16 @@ jobs:
           echo "ORG_GRADLE_PROJECT_unduckKeyAlias=$KEY_ALIAS" >> "$GITHUB_ENV"
 
       - name: Build release APK
+        env:
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+          # Hash paths relative to the checkout, so cached objects match wherever it lands.
+          CCACHE_BASEDIR: ${{ github.workspace }}
+          CCACHE_NOHASHDIR: 'true'
         run: |
           bunx nitro-ui android --build-only --release
           cp android/app/build/outputs/apk/release/app-release.apk "unduck-$VERSION.apk"
+          ccache --show-stats
 
       - uses: actions/upload-artifact@v7
         with:
