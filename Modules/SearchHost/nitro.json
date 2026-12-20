@@ -1,0 +1,22 @@
+{
+  "environment": "bare",
+  "cxxNamespace": [
+    "app",
+    "searchhost"
+  ],
+  "apple": {
+    "moduleName": "SearchHost"
+  },
+  "android": {
+    "namespace": [
+      "app",
+      "searchhost"
+    ],
+    "cxxLibName": "SearchHost"
+  },
+  "ignorePaths": [
+    "**/node_modules",
+    "**/.build",
+    "**/.swiftpm"
+  ]
+}

@@ -5,7 +5,9 @@
     "": {
       "name": "unduck-android",
       "dependencies": {
+        "app-searchhost": "workspace:*",
         "nitro-links": "0.6.1",
+        "nitro-mmkv": "0.6.1",
         "nitro-ui-cli": "0.6.1",
         "nitro-ui-renderer": "0.6.1",
         "react": "19.3.0",
@@ -13,6 +15,13 @@
       "devDependencies": {
         "@types/react": "19.3.0",
         "typescript": "7.0.2",
+      },
+    },
+    "Modules/SearchHost": {
+      "name": "app-searchhost",
+      "version": "0.0.0",
+      "dependencies": {
+        "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
       },
     },
   },
@@ -171,6 +180,8 @@
 
     "ansi-styles": ["ansi-styles@6.2.3", "", {}, "sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg=="],
 
+    "app-searchhost": ["app-searchhost@workspace:Modules/SearchHost"],
+
     "balanced-match": ["balanced-match@4.0.4", "", {}, "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA=="],
 
     "brace-expansion": ["brace-expansion@5.1.6", "", { "dependencies": { "balanced-match": "^4.0.2" } }, "sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw=="],
@@ -248,6 +259,8 @@
     "nitro-hermes-windows64": ["nitro-hermes-windows64@0.0.0-g563b73fc868409b3b59ca77278b9fad963e507aa.bd8fa4c217e528a82", "", { "os": "win32", "cpu": "x64" }, "sha512-1xSK00svkf73g9PaBay+kTJ7GJv5ai04yZSYfawnTV/H6sy1lyyHH5UmQrrntzeIDiQi4qynFHmIo3WP7oeL7Q=="],
 
     "nitro-links": ["nitro-links@0.6.1", "", { "dependencies": { "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8" } }, "sha512-Nld07qYyklIlZSZSb4x/y2TkhgQi2RKn0mGrr54EGWAhh1gXQSTVwunIvLBUiIdd5JcecnkA8gOEBzOovkJPhg=="],
+
+    "nitro-mmkv": ["nitro-mmkv@0.6.1", "", { "dependencies": { "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8" } }, "sha512-je5KOj1Qkd0CdOYZGjeg3D6LLfP7h53LcjugBzPCE576tUQp+9DZ+PXO5iwx++HSyxJLEJB8Hb4KNZHi42Vn7Q=="],
 
     "nitro-networking": ["nitro-networking@0.6.1", "", { "dependencies": { "event-target-shim": "5.0.1", "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8", "web-streams-polyfill": "4.2.0" } }, "sha512-dKLbFgsE8gcjRfUBe56OtB1mgkpS9yYYTpNgJZ+AhZystWXrZR1tteXq1uRsO1tBlwYVzXh5vt5cI/KGtS9Mig=="],
 

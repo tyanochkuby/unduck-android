@@ -1,0 +1,8 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+  <item>
+    <shape android:shape="oval">
+      <solid android:color="@color/widget_logo_background" />
+    </shape>
+  </item>
+  <item android:drawable="@drawable/logo_glyph" />
+</layer-list>

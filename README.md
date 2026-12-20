@@ -10,15 +10,18 @@ The UI is built with [NitroUI](https://nitro-ui.com), which renders real Android
 
 Download the APK from the [latest release](https://github.com/tyanochkuby/unduck-android/releases/latest) and open it on your phone. Android will ask you to allow installs from your browser or file manager.
 
-## Where it hooks in
+## Features
 
-- **Digital assistant app**: set UnDuck under Settings › Apps › Default apps › Digital assistant app. The assist gesture (long-press home or swipe from a corner) then opens the search screen.
-- **Web search intent**: apps and launchers that fire `ACTION_WEB_SEARCH` can pick UnDuck as the handler.
-- **Text selection**: select text anywhere and pick "Search with UnDuck" from the menu.
-- **Share sheet**: share text to "Search with UnDuck".
-- **The app itself**: type a query and press Enter.
+- **Search screen**: opens with the keyboard up and the search bar at the bottom, near your thumb. Suggestions come from your history and DuckDuckGo autocomplete as you type. Recent searches show when the field is empty; tap the arrow to copy a suggestion into the field, or the cross to forget a past search.
+- **Material You**: colors follow your wallpaper, in light and dark mode.
+- **Home-screen widget**: a search-bar widget that opens the search screen. The app offers to add it, and the launcher animates the bar into the app and back.
+- **System search**: apps and launchers that send a web search can use UnDuck, and "Search with UnDuck" appears when you select or share text.
 
 Searches from the system go through `SearchActivity`, a native activity with no UI that skips the JavaScript runtime and opens the browser straight away.
+
+## Default search engine app
+
+Android 17 QPR2 added Settings › Apps › Default apps › Default search engine app, which replaces the launcher's search bar with the chosen app's widget. UnDuck declares a `searchbox` widget, but the list only shows apps that are also on Google's allowlist of approved choice-screen search providers. The `SEARCH_ENGINE` role rejects every other package, even through `adb shell cmd role add-role-holder` with qualification bypass enabled. Until UnDuck is approved, use the widget instead.
 
 ## Build
 

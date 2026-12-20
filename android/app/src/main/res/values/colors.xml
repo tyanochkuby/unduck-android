@@ -1,0 +1,8 @@
+<resources>
+  <color name="launcher_background">#F6B73C</color>
+  <color name="logo_glyph">#2B2118</color>
+  <color name="widget_logo_background">#F6B73C</color>
+  <color name="widget_background">#EFEDEA</color>
+  <color name="widget_text">#4A4744</color>
+  <color name="surface">#FBFAF8</color>
+</resources>
