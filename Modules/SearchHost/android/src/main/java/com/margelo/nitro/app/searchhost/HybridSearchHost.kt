@@ -1,12 +1,10 @@
 package com.margelo.nitro.app.searchhost
 
 import com.margelo.nitro.core.Callback
+import com.margelo.nitro.core.invoke
 
 class HybridSearchHost : HybridSearchHostSpec() {
   override fun getPalette(dark: Boolean): Palette = SearchHostModule.palette(dark)
-
-  override val launchBounds: Bounds?
-    get() = SearchHostModule.launchBounds()
 
   override val isVisible: Boolean
     get() = SearchHostModule.isVisible
@@ -15,18 +13,16 @@ class HybridSearchHost : HybridSearchHostSpec() {
     SearchHostModule.onVisibilityChanged = listener
   }
 
-  override fun setOnBack(listener: Callback<() -> Unit>?) {
-    SearchHostModule.onBack = listener
-  }
-
-  override fun hide() = SearchHostModule.hide()
-
-  override fun animateBackdrop(visible: Boolean, duration: Double) = SearchHostModule.animateBackdrop(visible, duration)
-
   override val hasWidget: Boolean
     get() = SearchHostModule.hasWidget()
 
   override fun pinWidget(): Boolean = SearchHostModule.pinWidget()
+
+  override val canBecomeDefaultSearchEngine: Boolean
+    get() = SearchHostModule.canBecomeDefaultSearchEngine()
+
+  override fun makeDefaultSearchEngine(onResult: Callback<(DefaultSearchEngineResult) -> Unit>) =
+    SearchHostModule.makeDefaultSearchEngine { result -> onResult(result) }
 
   companion object : HybridSearchHostSpec.Companion {
     override fun constructor() = HybridSearchHost()

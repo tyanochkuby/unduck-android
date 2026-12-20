@@ -1,15 +1,13 @@
 package io.github.tyanochkuby.unduck
 
+import android.os.Bundle
 import com.margelo.nitro.app.searchhost.SearchHostModule
 import com.margelo.nitroui.runtime.NitroActivity
 
-/**
- * The search overlay. Apps can't replace the system's window animation for their task, so the overlay stays
- * transparent until it ends and then draws its own. Its other window behavior lives in the SearchHost module.
- */
+/** The search screen. Its window behavior lives in the SearchHost module; the app only adds what needs Shizuku. */
 class MainActivity : NitroActivity() {
-  override fun onEnterAnimationComplete() {
-    super.onEnterAnimationComplete()
-    SearchHostModule.onEnterAnimationComplete()
+  override fun onCreate(savedInstanceState: Bundle?) {
+    SearchHostModule.requestSearchEngineRole = { onResult -> DefaultSearchEngine.request(this, onResult) }
+    super.onCreate(savedInstanceState)
   }
 }

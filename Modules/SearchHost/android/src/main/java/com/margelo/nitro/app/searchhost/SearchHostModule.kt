@@ -1,104 +1,61 @@
 package com.margelo.nitro.app.searchhost
 
-import android.animation.ValueAnimator
+import android.app.role.RoleManager
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
-import android.graphics.Rect
 import android.os.Build
-import android.os.Handler
-import android.os.Looper
-import android.view.WindowManager
-import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.margelo.nitro.core.Callback
 import com.margelo.nitro.core.invoke
 import com.margelo.nitroui.runtime.NitroActivity
 import com.margelo.nitroui.runtime.NitroActivityInitializer
-import java.lang.ref.WeakReference
 
 /**
- * Runs the search screen as a translucent overlay on the home screen, so the screen can morph out of the
- * tapped widget, whose bounds the launcher puts in the intent. The host activity turns off the system window transitions.
+ * Runs the search screen as an opaque window that the launcher opens out of the tapped widget and shrinks back
+ * into it on Back or the home gesture. Its recents snapshot is off, so a reopened screen never starts from a stale
+ * query: the launcher grows the widget into the fresh first frame instead.
  */
 object SearchHostModule : NitroActivityInitializer {
-  private const val MAX_BLUR = 48
-  // Longer than the system's 300 ms window animation, for the starts that don't report its end.
-  private const val ENTER_TIMEOUT_MS = 450L
+  private const val SEARCH_ENGINE_ROLE = "android.app.role.SEARCH_ENGINE"
   private lateinit var context: Context
-  private var activity = WeakReference<NitroActivity>(null)
-  private var launchRect: Rect? = null
-  private var blur: ValueAnimator? = null
-  private val handler = Handler(Looper.getMainLooper())
-  private val enter = Runnable { onEnterAnimationComplete() }
   internal var isVisible = false
     private set
   internal var onVisibilityChanged: Callback<(Boolean) -> Unit>? = null
-  internal var onBack: Callback<() -> Unit>? = null
+
+  /**
+   * Set by the app to make itself the default search engine app. It lives in the app because it needs Shizuku,
+   * and this module can't depend on libraries.
+   */
+  var requestSearchEngineRole: ((onResult: (DefaultSearchEngineResult) -> Unit) -> Unit)? = null
 
   override fun onCreate(activity: NitroActivity) {
     context = activity.applicationContext
-    this.activity = WeakReference(activity)
-    launchRect = activity.intent?.sourceBounds
-    activity.addOnNewIntentListener { intent -> launchRect = intent.sourceBounds }
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) activity.setRecentsScreenshotEnabled(false)
     activity.lifecycle.addObserver(
       LifecycleEventObserver { _, event ->
-        when (event) {
-          Lifecycle.Event.ON_RESUME -> handler.postDelayed(enter, ENTER_TIMEOUT_MS)
-          Lifecycle.Event.ON_STOP -> {
-            handler.removeCallbacks(enter)
-            isVisible = false
-            onVisibilityChanged?.invoke(false)
-          }
-          else -> Unit
+        val visible = when (event) {
+          Lifecycle.Event.ON_START -> true
+          Lifecycle.Event.ON_STOP -> false
+          else -> return@LifecycleEventObserver
         }
-      }
-    )
-    activity.onBackPressedDispatcher.addCallback(
-      activity,
-      object : OnBackPressedCallback(true) {
-        override fun handleOnBackPressed() {
-          val listener = onBack
-          if (listener == null) hide() else listener()
-        }
+        isVisible = visible
+        onVisibilityChanged?.invoke(visible)
       }
     )
   }
 
-  /** Call from the host activity's `onEnterAnimationComplete`. */
-  fun onEnterAnimationComplete() {
-    handler.removeCallbacks(enter)
-    if (isVisible) return
-    isVisible = true
-    onVisibilityChanged?.invoke(true)
+  private val roles get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) context.getSystemService(RoleManager::class.java) else null
+
+  internal fun canBecomeDefaultSearchEngine(): Boolean {
+    val roles = roles ?: return false
+    return requestSearchEngineRole != null && roles.isRoleAvailable(SEARCH_ENGINE_ROLE) && !roles.isRoleHeld(SEARCH_ENGINE_ROLE)
   }
 
-  internal fun launchBounds(): Bounds? {
-    val rect = launchRect ?: return null
-    val density = context.resources.displayMetrics.density.toDouble()
-    return Bounds(rect.left / density, rect.top / density, rect.width() / density, rect.height() / density)
-  }
-
-  internal fun hide() {
-    val activity = activity.get() ?: return
-    activity.moveTaskToBack(true)
-  }
-
-  internal fun animateBackdrop(visible: Boolean, duration: Double) {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
-    val activity = activity.get() ?: return
-    if (!activity.windowManager.isCrossWindowBlurEnabled) return
-    val window = activity.window
-    window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
-    blur?.cancel()
-    blur = ValueAnimator.ofInt(window.attributes.blurBehindRadius, if (visible) MAX_BLUR else 0).apply {
-      this.duration = (duration * 1000).toLong()
-      addUpdateListener { animator ->
-        window.attributes = window.attributes.apply { blurBehindRadius = animator.animatedValue as Int }
-      }
-      start()
-    }
+  internal fun makeDefaultSearchEngine(onResult: (DefaultSearchEngineResult) -> Unit) {
+    val request = requestSearchEngineRole ?: return onResult(DefaultSearchEngineResult.FAILED)
+    request(onResult)
   }
 
   private val widgets get() = AppWidgetManager.getInstance(context)

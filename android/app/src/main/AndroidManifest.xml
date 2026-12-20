@@ -30,5 +30,7 @@
       </intent-filter>
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/search_widget_info" />
     </receiver>
+    <!-- Shizuku hands its binder to the app through this provider. See DefaultSearchEngine. -->
+    <provider android:name="rikka.shizuku.ShizukuProvider" android:authorities="${applicationId}.shizuku" android:multiprocess="false" android:enabled="true" android:exported="true" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
   </application>
 </manifest>

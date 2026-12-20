@@ -1,10 +1,12 @@
 <resources>
-  <!-- A transparent window over the home screen. The app draws its own backdrop and animations. -->
-  <style name="NitroUITheme" parent="Theme.Material3.DayNight.NoActionBar">
+  <!-- Opaque in the search screen's color, so the launcher's open animation from the widget lands on the same color. -->
+  <style name="Base.NitroUITheme" parent="Theme.Material3.DayNight.NoActionBar">
     <item name="android:windowLightStatusBar">@bool/light_bars</item>
     <item name="android:windowLightNavigationBar">@bool/light_bars</item>
-    <item name="android:windowIsTranslucent">true</item>
-    <item name="android:windowBackground">@android:color/transparent</item>
-    <item name="android:backgroundDimEnabled">false</item>
+    <item name="android:windowBackground">@color/surface</item>
+    <item name="android:colorBackground">@color/surface</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
   </style>
+  <style name="NitroUITheme" parent="Base.NitroUITheme" />
 </resources>

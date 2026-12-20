@@ -12,16 +12,25 @@ Download the APK from the [latest release](https://github.com/tyanochkuby/unduck
 
 ## Features
 
-- **Search screen**: opens with the keyboard up and the search bar at the bottom, near your thumb. Suggestions come from your history and DuckDuckGo autocomplete as you type. Recent searches show when the field is empty; tap the arrow to copy a suggestion into the field, or the cross to forget a past search.
+- **Search screen**: opens with the keyboard up. Suggestions come from your history and DuckDuckGo autocomplete as you type. Recent searches show when the field is empty; tap the arrow to copy a suggestion into the field, or the cross to forget a past search.
 - **Material You**: colors follow your wallpaper, in light and dark mode.
-- **Home-screen widget**: a search-bar widget that opens the search screen as an overlay on the home screen. The bar morphs out of the widget while the home screen blurs behind it, and shrinks back into the widget on Back. The app offers to add it.
+- **Home-screen widget**: a search-bar widget. The launcher grows it into the search screen and shrinks the screen back into it on Back or the home gesture. The app offers to add it.
 - **System search**: apps and launchers that send a web search can use UnDuck, and "Search with UnDuck" appears when you select or share text.
 
 Searches from the system go through `SearchActivity`, a native activity with no UI that skips the JavaScript runtime and opens the browser straight away.
 
 ## Default search engine app
 
-Android 17 QPR2 added Settings › Apps › Default apps › Default search engine app, which replaces the launcher's search bar with the chosen app's widget. UnDuck declares a `searchbox` widget, but the list only shows apps that are also on Google's allowlist of approved choice-screen search providers. The `SEARCH_ENGINE` role rejects every other package, even through `adb shell cmd role add-role-holder` with qualification bypass enabled. Until UnDuck is approved, use the widget instead.
+Android 17 QPR2 added Settings › Apps › Default apps › Default search engine app, which replaces the launcher's search bar with the chosen app's widget. The list only shows apps on Google's allowlist of choice-screen search providers, but Android merges in a local allowlist that the shell can edit, so UnDuck can add itself with shell permissions.
+
+With [Shizuku](https://github.com/RikkaApps/Shizuku) running, tap **Set** on the card at the bottom of the search screen and allow UnDuck to use Shizuku. Or run these over adb:
+
+```sh
+adb shell cmd allowlist add-packages-with-metadata 7 io.github.tyanochkuby.unduck unduck:boolean:true
+adb shell cmd role add-role-holder android.app.role.SEARCH_ENGINE io.github.tyanochkuby.unduck
+```
+
+UnDuck stays the default across reboots and updates. The local allowlist doesn't survive a reboot, so if you pick another engine later, run the commands or tap Set again to get UnDuck back.
 
 ## Build
 

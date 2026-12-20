@@ -1,0 +1,7 @@
+<resources>
+  <!-- A cold start shows a plain surface-colored splash, so the widget grows into the screen's color, not the app icon. -->
+  <style name="NitroUITheme" parent="Base.NitroUITheme">
+    <item name="android:windowSplashScreenBackground">@color/surface</item>
+    <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+  </style>
+</resources>
