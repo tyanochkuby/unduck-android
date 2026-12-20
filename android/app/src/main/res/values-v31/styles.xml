@@ -1,7 +1,0 @@
-<resources>
-  <!-- An empty splash in the screen's own color, so the launcher's bar-to-app animation lands on a seamless surface. -->
-  <style name="NitroUITheme" parent="Base.UnDuck">
-    <item name="android:windowSplashScreenBackground">@color/surface</item>
-    <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
-  </style>
-</resources>

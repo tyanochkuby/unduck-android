@@ -14,7 +14,7 @@ Download the APK from the [latest release](https://github.com/tyanochkuby/unduck
 
 - **Search screen**: opens with the keyboard up and the search bar at the bottom, near your thumb. Suggestions come from your history and DuckDuckGo autocomplete as you type. Recent searches show when the field is empty; tap the arrow to copy a suggestion into the field, or the cross to forget a past search.
 - **Material You**: colors follow your wallpaper, in light and dark mode.
-- **Home-screen widget**: a search-bar widget that opens the search screen. The app offers to add it, and the launcher animates the bar into the app and back.
+- **Home-screen widget**: a search-bar widget that opens the search screen as an overlay on the home screen. The bar morphs out of the widget while the home screen blurs behind it, and shrinks back into the widget on Back. The app offers to add it.
 - **System search**: apps and launchers that send a web search can use UnDuck, and "Search with UnDuck" appears when you select or share text.
 
 Searches from the system go through `SearchActivity`, a native activity with no UI that skips the JavaScript runtime and opens the browser straight away.
