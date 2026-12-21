@@ -32,6 +32,7 @@ object SearchHostModule : NitroActivityInitializer {
 
   override fun onCreate(activity: NitroActivity) {
     context = activity.applicationContext
+    Bangs.refresh(context)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) activity.setRecentsScreenshotEnabled(false)
     activity.lifecycle.addObserver(
       LifecycleEventObserver { _, event ->
@@ -45,6 +46,8 @@ object SearchHostModule : NitroActivityInitializer {
       }
     )
   }
+
+  internal fun searchUrl(query: String): String = Bangs.url(context, query)
 
   private val roles get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) context.getSystemService(RoleManager::class.java) else null
 

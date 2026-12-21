@@ -5,10 +5,11 @@ import android.app.SearchManager
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import com.margelo.nitro.app.searchhost.Bangs
 
 /**
- * Receives searches from the system (web search, text selection, share sheet) and opens them on
- * UnDuck in the default browser without starting the JavaScript runtime. An empty query opens the
+ * Receives searches from the system (web search, text selection, share sheet) and opens their bang's
+ * destination in the default browser without starting the JavaScript runtime. An empty query opens the
  * search screen instead.
  */
 class SearchActivity : Activity() {
@@ -17,8 +18,9 @@ class SearchActivity : Activity() {
     val query = intent.searchQuery()?.trim()
     val next =
       if (query.isNullOrEmpty()) Intent(this, MainActivity::class.java)
-      else Intent(Intent.ACTION_VIEW, unduckUri(query))
+      else Intent(Intent.ACTION_VIEW, Uri.parse(Bangs.url(this, query)))
     startActivity(next.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    Bangs.refresh(this)
     finish()
   }
 }
@@ -30,7 +32,3 @@ private fun Intent.searchQuery(): String? =
     Intent.ACTION_SEND -> getStringExtra(Intent.EXTRA_TEXT)
     else -> null
   }
-
-/** Keep in sync with `unduckUrl` in src/unduck.ts. */
-private fun unduckUri(query: String): Uri =
-  Uri.parse("https://unduck.link").buildUpon().appendQueryParameter("q", query).build()

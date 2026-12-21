@@ -24,6 +24,8 @@ export declare class SearchHost extends HybridObject {
   public constructor()
   /** The wallpaper-based palette on Android 12+, or a fixed fallback below it. */
   getPalette(dark: boolean): Palette
+  /** The URL that a search opens: the destination of its bang, resolved on the device like unduck.link does. */
+  searchUrl(query: string): string
   /** Whether the search screen is on screen. */
   readonly isVisible: boolean
   /** Called with true when the search screen comes on screen, before its first frame, and false once it is hidden. */

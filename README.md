@@ -2,7 +2,7 @@
 
 [![Android](https://github.com/tyanochkuby/unduck-android/actions/workflows/android.yml/badge.svg)](https://github.com/tyanochkuby/unduck-android/actions/workflows/android.yml)
 
-Use [UnDuck](https://unduck.link) as the search engine on Android. Every search opens `https://unduck.link?q=<query>` in your default browser, and UnDuck resolves DuckDuckGo-style `!bangs` on its side.
+Use [UnDuck](https://unduck.link) as the search engine on Android. The app resolves DuckDuckGo-style `!bangs` on the phone with UnDuck's own bang table and opens the destination straight in your default browser, so there's no detour through unduck.link. Searches without a bang go to Google, like on unduck.link. The table is cached on the phone and refreshed at most once a day, and until the first download finishes, searches go through unduck.link.
 
 The UI is built with [NitroUI](https://nitro-ui.com), which renders real Android views from React and TypeScript.
 

@@ -6,6 +6,8 @@ import com.margelo.nitro.core.invoke
 class HybridSearchHost : HybridSearchHostSpec() {
   override fun getPalette(dark: Boolean): Palette = SearchHostModule.palette(dark)
 
+  override fun searchUrl(query: String): String = SearchHostModule.searchUrl(query)
+
   override val isVisible: Boolean
     get() = SearchHostModule.isVisible
 
