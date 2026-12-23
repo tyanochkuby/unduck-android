@@ -18,7 +18,7 @@ class SearchActivity : Activity() {
     val query = intent.searchQuery()?.trim()
     val next =
       if (query.isNullOrEmpty()) Intent(this, MainActivity::class.java)
-      else Intent(Intent.ACTION_VIEW, Uri.parse(Bangs.url(this, query)))
+      else Intent(Intent.ACTION_VIEW, Uri.parse(Bangs.open(this, query)))
     startActivity(next.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     Bangs.refresh(this)
     finish()

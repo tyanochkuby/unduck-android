@@ -2,7 +2,7 @@
 
 [![Android](https://github.com/tyanochkuby/unduck-android/actions/workflows/android.yml/badge.svg)](https://github.com/tyanochkuby/unduck-android/actions/workflows/android.yml)
 
-Use [UnDuck](https://unduck.link) as the search engine on Android. The app resolves DuckDuckGo-style `!bangs` on the phone with UnDuck's own bang table and opens the destination straight in your default browser, so there's no detour through unduck.link. Searches without a bang go to Google, like on unduck.link. The table is cached on the phone and refreshed at most once a day, and until the first download finishes, searches go through unduck.link.
+Use [UnDuck](https://unduck.link) as the search engine on Android. The app resolves DuckDuckGo-style `!bangs` on the phone with UnDuck's own bang table and opens the destination straight in your default browser, so there's no detour through unduck.link. Searches without a bang go to Google, like on unduck.link, unless you pick another default. The table is cached on the phone and refreshed at most once a day, and until the first download finishes, searches go through unduck.link.
 
 The UI is built with [NitroUI](https://nitro-ui.com), which renders real Android views from React and TypeScript.
 
@@ -13,6 +13,8 @@ Download the APK from the [latest release](https://github.com/tyanochkuby/unduck
 ## Features
 
 - **Search screen**: opens with the keyboard up. Suggestions come from your history and DuckDuckGo autocomplete as you type. Recent searches show when the field is empty; tap the arrow to copy a suggestion into the field, or the cross to forget a past search.
+- **Bang suggestions**: type `!` and part of a bang or a site's name, like `!git`, to see matching bangs. The ones you use most come first.
+- **Bang settings**: tap the sliders in the search bar to choose where searches without a bang go, add your own bangs, and edit built-in ones or reset them to their defaults.
 - **Material You**: colors follow your wallpaper, in light and dark mode.
 - **Home-screen widget**: a search-bar widget. The launcher grows it into the search screen and shrinks the screen back into it on Back or the home gesture. The app offers to add it.
 - **System search**: apps and launchers that send a web search can use UnDuck, and "Search with UnDuck" appears when you select or share text.

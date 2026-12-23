@@ -9,5 +9,5 @@ export function search(text: string) {
   const query = normalize(text)
   if (!query) return
   remember(query)
-  Linking.openURL(host.searchUrl(query)).catch(console.error)
+  Linking.openURL(host.resolveSearch(query)).catch(console.error)
 }

@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.os.Build
+import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.margelo.nitro.core.Callback
@@ -19,10 +20,24 @@ import com.margelo.nitroui.runtime.NitroActivityInitializer
  */
 object SearchHostModule : NitroActivityInitializer {
   private const val SEARCH_ENGINE_ROLE = "android.app.role.SEARCH_ENGINE"
-  private lateinit var context: Context
+  internal lateinit var context: Context
+    private set
   internal var isVisible = false
     private set
   internal var onVisibilityChanged: Callback<(Boolean) -> Unit>? = null
+
+  private var onBack: Callback<() -> Unit>? = null
+  /** Enabled only while the app has somewhere to go back to, so that otherwise the system plays its own Back animation. */
+  private val backCallback = object : OnBackPressedCallback(false) {
+    override fun handleOnBackPressed() {
+      onBack?.invoke()
+    }
+  }
+
+  internal fun setOnBack(listener: Callback<() -> Unit>?) {
+    onBack = listener
+    backCallback.isEnabled = listener != null
+  }
 
   /**
    * Set by the app to make itself the default search engine app. It lives in the app because it needs Shizuku,
@@ -32,8 +47,9 @@ object SearchHostModule : NitroActivityInitializer {
 
   override fun onCreate(activity: NitroActivity) {
     context = activity.applicationContext
-    Bangs.refresh(context)
+    Bangs.refresh(context, buildIndex = true)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) activity.setRecentsScreenshotEnabled(false)
+    activity.onBackPressedDispatcher.addCallback(activity, backCallback)
     activity.lifecycle.addObserver(
       LifecycleEventObserver { _, event ->
         val visible = when (event) {
@@ -46,8 +62,6 @@ object SearchHostModule : NitroActivityInitializer {
       }
     )
   }
-
-  internal fun searchUrl(query: String): String = Bangs.url(context, query)
 
   private val roles get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) context.getSystemService(RoleManager::class.java) else null
 

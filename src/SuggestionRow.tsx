@@ -3,6 +3,7 @@ import closeIcon from './assets/icons/close.svg'
 import fillIcon from './assets/icons/fill.svg'
 import historyIcon from './assets/icons/history.svg'
 import searchIcon from './assets/icons/search.svg'
+import { IconButton } from './IconButton'
 import type { Suggestion } from './suggestions'
 import type { Palette } from './theme'
 import { usePress } from './usePress'
@@ -30,18 +31,8 @@ export function SuggestionRow({ suggestion, colors, onSearch, onFill, onForget }
           {text}
         </Text>
       </View>
-      {isHistory ? <RowButton icon={closeIcon} colors={colors} onPress={() => onForget(text)} /> : null}
-      <RowButton icon={fillIcon} colors={colors} onPress={() => onFill(text)} />
-    </View>
-  )
-}
-
-type RowButtonProps = { icon: typeof fillIcon; colors: Palette; onPress: () => void }
-
-function RowButton({ icon, colors, onPress }: RowButtonProps) {
-  return (
-    <View layout={{ width: 48, height: 52, justifyContent: 'center', alignItems: 'center' }} gestureRecognizers={usePress(onPress)}>
-      <Image image={icon} resizeMode="contain" layout={{ width: 20, height: 20 }} style={{ tintColor: colors.onSurfaceVariant }} />
+      {isHistory ? <IconButton icon={closeIcon} colors={colors} onPress={() => onForget(text)} /> : null}
+      <IconButton icon={fillIcon} colors={colors} onPress={() => onFill(text)} />
     </View>
   )
 }

@@ -17,7 +17,8 @@
     "postinstall": "nitro-ui prepare",
     "start": "nitro-ui start",
     "android": "nitro-ui android",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "sync-bang-names": "node scripts/sync-bang-names.mjs"
   },
   "devDependencies": {
     "@types/react": "19.3.0",
