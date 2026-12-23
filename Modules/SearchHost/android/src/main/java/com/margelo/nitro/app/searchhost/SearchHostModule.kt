@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.os.Build
+import android.widget.EditText
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -12,6 +13,7 @@ import com.margelo.nitro.core.Callback
 import com.margelo.nitro.core.invoke
 import com.margelo.nitroui.runtime.NitroActivity
 import com.margelo.nitroui.runtime.NitroActivityInitializer
+import java.lang.ref.WeakReference
 
 /**
  * Runs the search screen as an opaque window that the launcher opens out of the tapped widget and shrinks back
@@ -22,6 +24,7 @@ object SearchHostModule : NitroActivityInitializer {
   private const val SEARCH_ENGINE_ROLE = "android.app.role.SEARCH_ENGINE"
   internal lateinit var context: Context
     private set
+  private var activity = WeakReference<NitroActivity>(null)
   internal var isVisible = false
     private set
   internal var onVisibilityChanged: Callback<(Boolean) -> Unit>? = null
@@ -32,6 +35,13 @@ object SearchHostModule : NitroActivityInitializer {
     override fun handleOnBackPressed() {
       onBack?.invoke()
     }
+  }
+
+  internal fun replaceFocusedText(text: String) {
+    val input = activity.get()?.currentFocus as? EditText ?: return
+    input.clearComposingText()
+    input.setText(text)
+    input.setSelection(input.length())
   }
 
   internal fun setOnBack(listener: Callback<() -> Unit>?) {
@@ -47,6 +57,7 @@ object SearchHostModule : NitroActivityInitializer {
 
   override fun onCreate(activity: NitroActivity) {
     context = activity.applicationContext
+    this.activity = WeakReference(activity)
     Bangs.refresh(context, buildIndex = true)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) activity.setRecentsScreenshotEnabled(false)
     activity.onBackPressedDispatcher.addCallback(activity, backCallback)

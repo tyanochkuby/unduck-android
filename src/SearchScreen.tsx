@@ -62,8 +62,8 @@ export function SearchScreen({ onOpenSettings }: { onOpenSettings: () => void })
   }, [reset])
 
   const replaceQuery = (text: string) => {
-    input.current?.setText(text)
-    setQuery(text)
+    input.current?.focus()
+    host.replaceFocusedText(text)
   }
   const fill = (text: string) => replaceQuery(`${text} `)
   // A bang after the search words completes the search. Before them, it waits for the words.

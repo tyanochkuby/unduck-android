@@ -24,6 +24,8 @@ class HybridSearchHost : HybridSearchHostSpec() {
 
   override fun removeCustomBang(trigger: String) = Bangs.removeCustom(SearchHostModule.context, trigger)
 
+  override fun replaceFocusedText(text: String) = SearchHostModule.replaceFocusedText(text)
+
   override fun setOnBack(listener: Callback<() -> Unit>?) = SearchHostModule.setOnBack(listener)
 
   override val isVisible: Boolean

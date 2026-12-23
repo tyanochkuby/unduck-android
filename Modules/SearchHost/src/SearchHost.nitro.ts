@@ -49,6 +49,11 @@ export declare class SearchHost extends HybridObject {
   saveCustomBang(bang: Bang): void
   /** Removes a custom bang, or resets an edited one to the built-in original. */
   removeCustomBang(trigger: string): void
+  /**
+   * Replaces the focused input's text and puts the cursor at its end. Unlike `TextInput.setText`, it emits a text
+   * change and doesn't wait for the keyboard to finish the word being typed.
+   */
+  replaceFocusedText(text: string): void
   /** Called on Back. While it is unset, Back leaves the app. */
   setOnBack(listener: (() => void) | undefined): void
   /** Whether the search screen is on screen. */
